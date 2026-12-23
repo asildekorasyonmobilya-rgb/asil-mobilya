@@ -1,0 +1,8 @@
+asil-site.zip
+asil.db
+server.py
+requirements.txt
+siteyi_baslat.bat
+uploads/
+__pycache__/
+*.pyc
