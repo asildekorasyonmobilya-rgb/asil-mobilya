@@ -1472,8 +1472,8 @@ main {
   padding: 0;
   border-radius: 10px;
   width: fit-content;
-  max-width: 96vw;
-  max-height: 94vh;
+  max-width: 88vw;
+  max-height: 90vh;
   overflow: hidden;
   border: 1.5px solid rgba(201, 162, 107, 0.55);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
@@ -1482,13 +1482,24 @@ main {
 }
 
 .modal-icerik.resim-modal-kutu img {
-  max-width: 96vw;
-  max-height: 82vh;
+  height: 76vh;
   width: auto;
-  height: auto;
+  max-width: 88vw;
+  max-height: 78vh;
   margin: 0;
   display: block;
   object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .modal-icerik.resim-modal-kutu {
+    max-width: 92vw;
+  }
+  .modal-icerik.resim-modal-kutu img {
+    width: 92vw;
+    height: auto;
+    max-height: 74vh;
+  }
 }
 
 .resim-modal-alt {
