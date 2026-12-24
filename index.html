@@ -1467,6 +1467,63 @@ main {
   text-align: center;
 }
 
+.modal-icerik.resim-modal-kutu {
+  background: #14100c;
+  padding: 0;
+  border-radius: 10px;
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 94vh;
+  overflow: hidden;
+  border: 1.5px solid rgba(201, 162, 107, 0.55);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-icerik.resim-modal-kutu img {
+  max-width: 96vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  margin: 0;
+  display: block;
+  object-fit: contain;
+}
+
+.resim-modal-alt {
+  background: #1d1712;
+  color: #f6e7c8;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid rgba(201, 162, 107, 0.3);
+  text-align: left;
+}
+
+.resim-modal-alt h3 {
+  font-size: 14px;
+  font-weight: bold;
+  color: #f6e7c8;
+  margin: 0;
+}
+
+.resim-modal-alt button {
+  margin-top: 0;
+  flex-shrink: 0;
+  background: #c9a26b;
+  color: #1a130c;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 5px;
+}
+
+.resim-modal-alt button:hover {
+  background: #e2be8a;
+}
+
 .modal-icerik img {
   max-width: 100%;
   max-height: 75vh;
@@ -2165,11 +2222,15 @@ footer a:hover {
 <main id="icerik"></main>
 
 <div id="resim-modal" class="modal" onclick="modalKapat(event)">
-  <div class="modal-icerik">
+  <div class="modal-icerik resim-modal-kutu">
     <img id="modal-resim" src="" alt="">
-    <h3 id="modal-baslik"></h3>
-    <p id="modal-lisans" style="font-size:12px; color:#666; margin-top:4px;"></p>
-    <button type="button" onclick="document.getElementById('resim-modal').classList.remove('acik')">Kapat</button>
+    <div class="resim-modal-alt">
+      <div>
+        <h3 id="modal-baslik"></h3>
+        <p id="modal-lisans" style="font-size:11px; color:#c7b8a3; margin-top:2px;"></p>
+      </div>
+      <button type="button" onclick="document.getElementById('resim-modal').classList.remove('acik')">Kapat</button>
+    </div>
   </div>
 </div>
 
