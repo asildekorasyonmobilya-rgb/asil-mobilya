@@ -3864,7 +3864,7 @@ function kategoriSayfasiniCiz(katId) {
     if (!guvenliFoto) return;
     kartHtml += `
       <div class="kart">
-        <img src="${guvenliFoto}" alt="${guvenliMetin(m.baslik)}" loading="lazy" decoding="async" style="cursor:pointer;" onclick="resimAc('${guvenliFoto.replace(/'/g, "\'")}', '${guvenliMetin(m.baslik).replace(/'/g, "\'")}')">
+        <img src="${guvenliFoto}" alt="${guvenliMetin(m.baslik)}" loading="lazy" decoding="async" style="cursor:pointer;" onclick="resimAc(this.src, this.alt)">
         <div class="kart-icerik">
           <span class="kod">${m.kod}</span>${m.eklenenId ? `<span class="proje-yeni-rozet">YENİ</span>` : ""}
           <h3>${guvenliMetin(m.baslik)}</h3>
@@ -3933,7 +3933,7 @@ function lakeKatalogunuCiz() {
     const kod = "LK-" + String(idx + 1).padStart(2, "0");
     kartlar += `
       <div class="kart">
-        <img src="${l.foto}" alt="${guvenliMetin(l.baslik)}" loading="lazy" style="cursor:pointer; background:#8c8c8c; object-fit:contain;" onclick="resimAc('${l.foto}', '${guvenliMetin(l.baslik).replace(/'/g, "\'")}')">
+        <img src="${l.foto}" alt="${guvenliMetin(l.baslik)}" loading="lazy" decoding="async" style="cursor:pointer; background:#8c8c8c; object-fit:contain;" onclick="resimAc(this.src, this.alt)">
         <div class="kart-icerik">
           <span class="kod">${kod}</span>
           <h3>${guvenliMetin(l.baslik)}</h3>
