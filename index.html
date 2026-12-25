@@ -1327,8 +1327,9 @@ main {
 
 .kart img {
   width: 100%;
-  height: 200px;
+  height: 230px;
   object-fit: cover;
+  object-position: center;
   display: block;
   cursor: pointer;
 }
@@ -1488,28 +1489,36 @@ main {
   flex-direction: column;
 }
 
-.modal-icerik.resim-modal-kutu img {
+.resim-modal-sahne {
   flex: 1;
-  width: 100%;
-  height: 100%;
   min-height: 0;
-  max-width: 100vw;
-  max-height: calc(100vh - 58px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.modal-icerik.resim-modal-kutu img {
+  width: auto;
+  height: auto;
+  max-width: 96vw;
+  max-height: calc(100vh - 86px);
   margin: 0 auto;
   display: block;
   object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
 }
 
 @media (max-width: 720px) {
-  .modal-icerik.resim-modal-kutu {
-    width: 100vw;
-    height: 100vh;
-    max-width: 100vw;
+  .resim-modal-sahne {
+    padding: 8px;
   }
   .modal-icerik.resim-modal-kutu img {
-    width: 100%;
-    height: 100%;
-    max-height: calc(100vh - 56px);
+    max-width: 96vw;
+    max-height: calc(100vh - 76px);
   }
 }
 
@@ -2245,7 +2254,9 @@ footer a:hover {
 
 <div id="resim-modal" class="modal" onclick="modalKapat(event)">
   <div class="modal-icerik resim-modal-kutu">
-    <img id="modal-resim" src="" alt="">
+    <div class="resim-modal-sahne" onclick="if(event.target===this) document.getElementById('resim-modal').classList.remove('acik')">
+      <img id="modal-resim" src="" alt="">
+    </div>
     <div class="resim-modal-alt">
       <div>
         <h3 id="modal-baslik"></h3>
