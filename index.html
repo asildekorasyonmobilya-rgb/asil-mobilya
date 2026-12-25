@@ -229,11 +229,102 @@ header p {
   border-bottom: 1px solid rgba(201, 162, 107, 0.45);
   padding: 8px 22px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 14px;
   position: relative;
   z-index: 50;
+}
+
+.menu-serit-sol {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.genel-arama {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(201, 162, 107, 0.55);
+  border-radius: 999px;
+  padding: 0 6px 0 13px;
+  height: 36px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.genel-arama:focus-within {
+  border-color: #e6c695;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.genel-arama-ikon {
+  color: #e6c695;
+  font-size: 13px;
+  margin-right: 7px;
+  flex-shrink: 0;
+}
+
+.genel-arama input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff6e5;
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+}
+
+.genel-arama input::placeholder {
+  color: #cbbba6;
+}
+
+.genel-arama-temizle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #d6c3a5;
+  font-size: 17px;
+  line-height: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.genel-arama-temizle.gorunur {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.genel-arama-temizle:hover {
+  background: rgba(201, 162, 107, 0.25);
+  color: #fff;
+}
+
+.genel-arama-btn {
+  background: #c9a26b;
+  color: #1a130c;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.genel-arama-btn:hover {
+  background: #e2be8a;
 }
 
 .menu-serit-sag {
@@ -2112,11 +2203,25 @@ footer a:hover {
     display: none;
   }
   .menu-serit {
-    padding: 7px 14px;
+    padding: 7px 12px;
+    gap: 8px;
+  }
+  .menu-serit-sol {
+    display: contents;
   }
   .hamburger-btn {
     padding: 6px 12px;
     font-size: 12.5px;
+    order: 1;
+  }
+  .menu-serit-sag {
+    order: 2;
+  }
+  .genel-arama {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
+    height: 36px;
   }
   .serit-iletisim-btn {
     display: inline-block;
@@ -2190,10 +2295,18 @@ footer a:hover {
 </header>
 
 <div class="menu-serit">
-  <button type="button" id="menu-ac-btn" class="hamburger-btn" onclick="yanMenuAc()" aria-label="Menü">
-    <span class="hamburger-cizgiler"><span></span><span></span><span></span></span>
-    <span class="hamburger-yazi">Menü</span>
-  </button>
+  <div class="menu-serit-sol">
+    <button type="button" id="menu-ac-btn" class="hamburger-btn" onclick="yanMenuAc()" aria-label="Menü">
+      <span class="hamburger-cizgiler"><span></span><span></span><span></span></span>
+      <span class="hamburger-yazi">Menü</span>
+    </button>
+    <form class="genel-arama" onsubmit="event.preventDefault(); genelAramaCalistir();" role="search">
+      <span class="genel-arama-ikon">&#128269;</span>
+      <input type="text" id="genel-arama-input" placeholder="Ürün, kapak veya renk ara..." autocomplete="off" oninput="genelAramaDegisti(this.value)">
+      <button type="button" id="genel-arama-temizle" class="genel-arama-temizle" onclick="genelAramaTemizle()" aria-label="Temizle">&times;</button>
+      <button type="submit" class="genel-arama-btn">Ara</button>
+    </form>
+  </div>
   <div class="menu-serit-sag">
     <a href="#iletisim" class="serit-iletisim-btn" data-i18n="iletisim">İletişim</a>
     <div id="dil-kutu" class="dil-kutu">
@@ -3726,6 +3839,119 @@ function menuyuCiz() {
   html += `<button class="katalog-btn ${aktifSayfa === "renkler" ? "aktif" : ""}" onclick="sayfaGoster('renkler'); yanMenuKapat()">${t("renkKat")} (${FULL_COLOR_CATALOG.length})</button>`;
   html += `<button class="katalog-btn ${aktifSayfa === "lake" ? "aktif" : ""}" onclick="sayfaGoster('lake'); yanMenuKapat()">${t("lakeKat")} (${BIZIM_LAKE_FOTOLAR.length})</button>`;
   menu.innerHTML = html;
+}
+
+function genelAramaDegisti(deger) {
+  const temizle = document.getElementById("genel-arama-temizle");
+  if (temizle) temizle.classList.toggle("gorunur", deger.trim().length > 0);
+  if (deger.trim().length === 0 && aktifSayfa === "arama") {
+    sayfaGoster("anasayfa");
+  }
+}
+
+function genelAramaTemizle() {
+  const inp = document.getElementById("genel-arama-input");
+  if (inp) inp.value = "";
+  const temizle = document.getElementById("genel-arama-temizle");
+  if (temizle) temizle.classList.remove("gorunur");
+  if (aktifSayfa === "arama") sayfaGoster("anasayfa");
+}
+
+function genelAramaCalistir() {
+  const inp = document.getElementById("genel-arama-input");
+  const sorgu = (inp ? inp.value : "").trim();
+  if (!sorgu) {
+    sayfaGoster("anasayfa");
+    return;
+  }
+  aktifSayfa = "arama";
+  menuyuCiz();
+  const k = sorgu.toLowerCase();
+  const temiz = guvenliMetin(sorgu);
+
+  const fotoSonuc = [];
+  KATEGORILER.forEach(kat => {
+    kategoriGorunenFotolar(kat).forEach(m => {
+      const metin = (kat.ad + " " + katAd(kat) + " " + m.kod + " " + m.baslik + " " + (m.yer || "")).toLowerCase();
+      if (metin.includes(k)) {
+        fotoSonuc.push({ kat, m });
+      }
+    });
+  });
+
+  const lakeSonuc = BIZIM_LAKE_FOTOLAR
+    .map((l, idx) => ({ l, kod: "LK-" + String(idx + 1).padStart(2, "0") }))
+    .filter(x => (x.kod + " " + x.l.baslik + " " + x.l.grup + " " + x.l.ozellik + " lake kapak").toLowerCase().includes(k));
+
+  const renkSonuc = FULL_COLOR_CATALOG.filter(r =>
+    (r.code + " " + r.name + " " + r.group + " " + r.finish + " mdf renk").toLowerCase().includes(k)
+  );
+
+  const toplam = fotoSonuc.length + lakeSonuc.length + renkSonuc.length;
+  let icerikHtml = `
+    <div class="baslik-kutu">
+      <h2>Arama Sonuçları: "${temiz}" (${toplam} Sonuç)</h2>
+      <p>Tüm ürün kategorileri, Lake Kapak modelleri ve MDF-Lam renkleri içinde arandı.</p>
+      <div class="filtre-cubugu">
+        <button type="button" onclick="genelAramaTemizle(); sayfaGoster('anasayfa')">${t("geriAna")}</button>
+      </div>
+    </div>`;
+
+  if (toplam === 0) {
+    icerikHtml += `<div class="baslik-kutu" style="text-align:center;"><p>"${temiz}" ile eşleşen ürün, kapak veya renk bulunamadı. Başka bir kelime deneyin (ör. mutfak, oluklu, kemerli, ceviz, beyaz).</p></div>`;
+  }
+
+  if (fotoSonuc.length) {
+    let kartlar = "";
+    fotoSonuc.forEach(({ kat, m }) => {
+      const guvenliFoto = guvenliUrl(m.foto);
+      if (!guvenliFoto) return;
+      kartlar += `
+        <div class="kart">
+          <img src="${guvenliFoto}" alt="${guvenliMetin(m.baslik)}" loading="lazy" decoding="async" style="cursor:pointer;" onclick="resimAc('${guvenliFoto.replace(/'/g, "\'")}', '${guvenliMetin(m.baslik).replace(/'/g, "\'")}')">
+          <div class="kart-icerik">
+            <span class="kod">${m.kod} &bull; ${katAd(kat)}</span>
+            <h3>${guvenliMetin(m.baslik)}</h3>
+          </div>
+        </div>`;
+    });
+    icerikHtml += `<div class="bolum-baslik"><small>Ürün &amp; Proje Galerisi</small><h2>Bulunan Modeller (${fotoSonuc.length})</h2></div><div class="kart-grid">${kartlar}</div>`;
+  }
+
+  if (lakeSonuc.length) {
+    let lakeKartlar = "";
+    lakeSonuc.forEach(({ l, kod }) => {
+      lakeKartlar += `
+        <div class="kart">
+          <img src="${l.foto}" alt="${guvenliMetin(l.baslik)}" loading="lazy" style="cursor:pointer; background:#8c8c8c; object-fit:contain;" onclick="resimAc('${l.foto}', '${guvenliMetin(l.baslik).replace(/'/g, "\'")}')">
+          <div class="kart-icerik">
+            <span class="kod">${kod} &bull; Lake Kapak</span>
+            <h3>${guvenliMetin(l.baslik)}</h3>
+            <p>${guvenliMetin(l.ozellik)}</p>
+          </div>
+        </div>`;
+    });
+    icerikHtml += `<div class="bolum-baslik"><small>Lake Kapak Kataloğu</small><h2>Bulunan Kapak Desenleri (${lakeSonuc.length})</h2></div><div class="kart-grid">${lakeKartlar}</div>`;
+  }
+
+  if (renkSonuc.length) {
+    let renkKartlar = "";
+    renkSonuc.forEach(r => {
+      renkKartlar += `
+        <div class="renk-karti">
+          <div class="renk-kutu" style="background-color:${r.hex};"></div>
+          <div class="renk-bilgi">
+            <strong>${r.code}</strong>
+            <span>${r.name}</span>
+            <small>${r.finish}</small>
+          </div>
+        </div>`;
+    });
+    icerikHtml += `<div class="bolum-baslik"><small>MDF-Lam Renk Kataloğu</small><h2>Bulunan Renkler (${renkSonuc.length})</h2></div><div class="renk-grid">${renkKartlar}</div>`;
+  }
+
+  document.getElementById("icerik").innerHTML = icerikHtml;
+  window.scrollTo(0, 0);
 }
 
 function sayfaGoster(sayfaId) {
